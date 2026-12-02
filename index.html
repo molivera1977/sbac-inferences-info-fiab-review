@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SBAC Practice: Make and Support Inferences (Informational)</title>
-  <link rel="stylesheet" href="style.css?v=if1" />
+  <link rel="stylesheet" href="style.css?v=if1-print1202" />
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
@@ -462,6 +462,7 @@
     <div class="t-actions">
       <button type="button" class="t-act" id="t-try" onclick="app.teacherTry()">👀 Try it as a student<span>You answer, like a student: each passage, then its questions, to the score. ⏩ Skip the wait opens anything that is shut. Nothing is saved.</span></button>
       <button type="button" class="t-act" id="t-key" onclick="app.teacherKey()">✅ Answer key<span>Every question of this part and take, passage by passage: the right answer marked, and the why of every choice. You can print it.</span></button>
+      <button type="button" class="t-act" id="t-test" onclick="app.teacherTest()">🖨️ Print the test<span>The passages and questions on paper, with no answers marked. Hand it out to review. Its letters match the Answer key.</span></button>
     </div>
   </div>
 
@@ -473,6 +474,16 @@
       <button type="button" class="t-exit" id="key-back-btn" onclick="app.openTeacher()">← Teacher screen</button>
     </div>
     <div id="key-body"></div>
+  </div>
+
+  <!-- 🖨️ PRINT THE TEST (Teacher screen): no answers; filled in by script.js (teacherTest) and test-print.js -->
+  <div id="test-screen" class="hidden">
+    <div class="t-bar">
+      <span class="t-title" id="test-title">🖨️ Print the test</span>
+      <button type="button" class="t-exit" id="test-print-btn" onclick="window.print()">🖨️ Print</button>
+      <button type="button" class="t-exit" id="test-back-btn" onclick="app.openTeacher()">← Teacher screen</button>
+    </div>
+    <div id="test-body"></div>
   </div>
 
   <!-- GLOBAL PIN MODAL -->
@@ -525,6 +536,7 @@
 <script src="data/if2_skills.js?v=if1"></script>
 <script src="school-clock.js?v=if1"></script>
 <script src="spot-sync.js?v=if1"></script>
-<script src="script.js?v=if1-open1130"></script>
+<script src="test-print.js?v=pt1"></script>
+<script src="script.js?v=if1-print1202"></script>
 </body>
 </html>

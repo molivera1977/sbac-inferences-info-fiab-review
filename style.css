@@ -994,7 +994,8 @@ body.story-active .container { max-width: 1160px; }
 .t-picked { margin: 16px 0 8px; font-weight: 700; color: #333; }
 .t-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .t-act { font: inherit; font-size: 1.08rem; font-weight: 700; text-align: left; padding: 14px 16px; border-radius: 14px; cursor: pointer;
-         background: #fff; color: var(--primary); border: 3px solid var(--primary); box-shadow: 0 4px 0 #c5d3ea; }
+         background: #fff; color: var(--primary); border: 3px solid var(--primary); box-shadow: 0 4px 0 #c5d3ea;
+         display: flex; flex-direction: column; justify-content: flex-start; }
 .t-act:hover { background: #eef3ff; }
 .t-act span { display: block; margin-top: 6px; font-size: 0.85rem; font-weight: 400; color: #444; line-height: 1.4; }
 

@@ -998,7 +998,7 @@ const app = {
 
   /* ── screens ── */
   show(id) {
-    ['start-screen','readaloud-screen','directions-screen','passage-screen','quiz-screen','end-screen','scoreboard-screen','teacher-screen','key-screen']
+    ['start-screen','readaloud-screen','directions-screen','passage-screen','quiz-screen','end-screen','scoreboard-screen','teacher-screen','key-screen','test-screen']
       .forEach(s => document.getElementById(s).classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
     syncFormLabel(id);
@@ -1279,6 +1279,33 @@ const app = {
     window.print();
     document.body.classList.remove('key-printing');
     document.title = was;
+  },
+
+  /* 🖨️ Print the test (12/2): the picked part and take on paper with nothing marked, to hand out and go over afterward —
+     the passages dressed as on the site, the questions with the Answer key's numbers and letters. Only what a student
+     reads goes to test-print.js: never an answer, a Why, a reminder or a skill. */
+  teacherTest() {
+    const t = this._teacherPick();
+    const data = setOf(t.form, t.version - 1);
+    const label = this._teachLabel(t.form, t.version);
+    const list = d => d.choices.map(choiceHTML);
+    document.getElementById('test-title').textContent = `🖨️ Print the test · ${label}`;
+    this.show('test-screen');
+    TestPrint.show(document.getElementById('test-body'), {
+      title: `${esc(SITE_TITLE)} — ${esc(label)}`,
+      sub: `Grade 4 · Reading Informational Text · ${data.passages.length} passages · ${data.items.length} questions`,
+      passages: data.passages.map((P, p) => ({
+        title: rich(P.title),
+        lines: (P.layout || []).map(x => (x.k === 'p' ? { k: 'p', n: x.i + 1, html: rich(P.paragraphs[x.i]) }
+          : x.k === 'dek' ? { k: 'by', html: `<b>${rich(x.t)}</b>` }
+            : { k: x.k, html: rich(x.t || ''), by: x.by ? rich(x.by) : '' })),
+        notes: (P.footnotes || []).map(f => `${f.n} <b>${rich(f.word)}</b>: ${rich(f.meaning)}`),
+        credit: P.credit ? esc(P.credit) : '',
+        items: data.items.filter(q => q.p === p).map(q => ({ n: q.n, parts: q.type === 'ebsr'
+          ? [{ label: 'Part A', lead: [esc(q.intro)], ask: [cue(q.partA.q)], list: list(q.partA) }, { label: 'Part B', ask: [cue(q.partB.q)], list: list(q.partB) }]
+          : [{ ask: [cue(q.q)], list: list(q) }] }))
+      }))
+    });
   },
 
   backToTeacher() {
