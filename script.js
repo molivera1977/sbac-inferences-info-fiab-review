@@ -650,14 +650,17 @@ function applyFormLocks(name) {
     : passed(name, 'R') ? `✅ Best: ${bestR.score} of ${bestR.total} · review again any time`
     : `🔁 Best: ${bestR.score} of ${bestR.total} · get ${needFor('R')} to open Test A`,
     reviewWait(name));
-  // The tests: one try each; a finished one waits for the Teacher PIN (then reads "Retake")
+  // The tests: one try each; a finished one shows its best score and waits for the Teacher PIN (then reads "Retake")
   ['A', 'B'].forEach(form => {
     const done = testDone(name, form);
+    const best = bestScore(name, form);   // the tests too (Marcos 12/2)
     const again = done && retakeFor === form;
     setFormButton(form, again ? `🔁 Retake ${FORM_NAMES[form]}` : `📝 ${FORM_NAMES[form]}`,
       again ? 'Unlocked by your teacher · 3 passages · 10 questions · one try' : '3 passages · 10 questions · one try',
       done ? '' : waitFor(form, name),
-      done && !again ? '✅ Finished · a retake needs your teacher' : '');
+      !done || again ? ''
+      : best ? `✅ Best: ${best.score} of ${best.total} · a retake needs your teacher`
+      : '✅ Finished · a retake needs your teacher');
   });
 }
 
